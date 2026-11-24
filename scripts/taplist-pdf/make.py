@@ -62,11 +62,19 @@ def radar(t):
     return ''.join(svg)
 
 
+def brew_html(b):
+    """醸造所名が長いとき(19字以上。横浜ベイブルーイング(神奈川県)など)は、県名のカッコの前で改行する(2行目に県名を出す。途中で折れて読みにくくならないように)。"""
+    if len(b) >= 19 and '(' in b:
+        head, tail = b.split('(', 1)
+        return esc(head) + '<br>(' + esc(tail)
+    return esc(b)
+
+
 def cell(t):
     ru, bi = ml_of(t)
     soon, sold = t.get('comingSoon'), t.get('soldOut')
     if t.get('original'): top = '<span class="badge">オリジナル</span>'
-    else: top = f'<span class="brew">{esc(t.get("brewery", ""))}</span>'
+    else: top = f'<span class="brew">{brew_html(t.get("brewery", ""))}</span>'
     if sold: price = '<div class="price"><b>SOLD OUT</b> ─ 売り切れ</div>'
     elif soon: price = '<div class="price"><b>COMING SOON</b> ─ もうすぐ到着</div>'
     elif t.get('glass'): price = f'<div class="price">{ru}ml{yen(t["regular"])} / {bi}ml{yen(t["big"])}</div>'   # グラス指定つき(例: 150ml / 300ml。グラス名は下の行に出す)
