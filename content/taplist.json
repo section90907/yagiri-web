@@ -143,26 +143,26 @@
     },
     {
       "no": 7,
-      "name": "SOUL",
-      "style": "ライス IPA",
-      "brewery": "Brasserie Knot(北海道)",
-      "abv": 6.5,
+      "name": "ペダリングフォーIPA",
+      "style": "IPA(ニュージーランドホップ)",
+      "brewery": "横浜ベイブルーイング(神奈川県)",
+      "abv": 7.0,
       "regular": 900,
       "big": 1400,
-      "tag": "クリア",
-      "desc": "北海道産の米と麦芽で仕込んだライスIPA。上富良野ホップの柑橘の香りと、米がもたらす澄んだ軽さ。雑味がありません。",
+      "tag": "ストーンフルーツ",
+      "desc": "ニュージーランド産ホップ Superdelic の、ストーンフルーツのようなジューシーさと爽やかな柑橘の香り。軽快で飲み進めたくなるIPA(IBU 32)。",
       "profile": {
-        "bitter": 4,
+        "bitter": 3,
         "sweet": 1,
         "fruity": 4,
         "body": 2,
-        "special": 5
+        "special": 4
       },
       "likes": [
         "hoppy",
-        "classic"
+        "fruity"
       ],
-      "soldOut": true
+      "comingSoon": true
     },
     {
       "no": 8,
@@ -263,7 +263,7 @@
     "items": [
       {
         "title": "IPAセット",
-        "desc": "ヘイジー、ライス、ウエストコーストIPA",
+        "desc": "ヘイジー、NZホップのIPA、ウエストコーストIPA",
         "order": [
           5,
           7,
