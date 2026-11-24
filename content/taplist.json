@@ -76,26 +76,25 @@
     },
     {
       "no": 4,
-      "name": "ウマイケル",
-      "ruby": "UMAIKERU",
-      "style": "フルーツサワーエール",
-      "brewery": "BALDYS GOODBEER(東京都)",
-      "abv": 4.0,
+      "name": "ととのいました!ゆずっち",
+      "style": "フルーツエール(ゆず)",
+      "brewery": "うしとらブルワリー(栃木県)",
+      "abv": 5.0,
       "regular": 900,
       "big": 1400,
-      "tag": "酸味",
-      "desc": "河内晩柑とジャクソンフルーツをたっぷり。青いスポーツドリンクのような清涼感で、苦みはほぼなし。一杯目にどうぞ。",
+      "tag": "ゆず",
+      "desc": "栃木県足利産のゆずを、皮むきから果汁搾りまで手作業で使ったフルーツエール。ゆずの酸味と、麦汁の甘味がほどよく釣り合う穏やかな味わい(IBU 9)。",
       "profile": {
         "bitter": 1,
-        "sweet": 2,
+        "sweet": 3,
         "fruity": 5,
-        "body": 1,
+        "body": 2,
         "special": 5
       },
       "likes": [
         "fruity"
       ],
-      "soldOut": true
+      "comingSoon": true
     },
     {
       "no": 5,
