@@ -1,5 +1,5 @@
 {
-  "updated": "2026-11-08",
+  "updated": "2026-11-24",
   "note": "毎週の入れ替えは、このファイルの items と updated を直すだけ。sets の order は items の no(おすすめの飲む順)。",
   "items": [
     {
@@ -43,7 +43,8 @@
       },
       "likes": [
         "roasty"
-      ]
+      ],
+      "soldOut": true
     },
     {
       "no": 3,
@@ -71,7 +72,7 @@
       "likes": [
         "roasty"
       ],
-      "comingSoon": true
+      "soldOut": true
     },
     {
       "no": 4,
@@ -93,7 +94,8 @@
       },
       "likes": [
         "fruity"
-      ]
+      ],
+      "soldOut": true
     },
     {
       "no": 5,
@@ -114,8 +116,7 @@
       },
       "likes": [
         "fruity"
-      ],
-      "comingSoon": true
+      ]
     },
     {
       "no": 6,
@@ -160,7 +161,8 @@
       "likes": [
         "hoppy",
         "classic"
-      ]
+      ],
+      "soldOut": true
     },
     {
       "no": 8,
@@ -182,8 +184,7 @@
       },
       "likes": [
         "classic"
-      ],
-      "comingSoon": true
+      ]
     },
     {
       "no": 9,
