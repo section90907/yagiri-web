@@ -74,7 +74,9 @@ def cell(t):
     ru, bi = ml_of(t)
     soon, sold = t.get('comingSoon'), t.get('soldOut')
     if t.get('original'): top = '<span class="badge">オリジナル</span>'
-    else: top = f'<span class="brew">{brew_html(t.get("brewery", ""))}</span>'
+    else:
+        bh = brew_html(t.get("brewery", ""))
+        top = f'<span class="brew{" two" if "<br>" in bh else ""}">{bh}</span>'   # 2行になる醸造所名は行間を詰めて、見出しの高さを増やさない(下のアルコール表示が枠で切れる)
     if sold: price = '<div class="price"><b>SOLD OUT</b> ─ 売り切れ</div>'
     elif soon: price = '<div class="price"><b>COMING SOON</b> ─ もうすぐ到着</div>'
     elif t.get('glass'): price = f'<div class="price">{ru}ml{yen(t["regular"])} / {bi}ml{yen(t["big"])}</div>'   # グラス指定つき(例: 150ml / 300ml。グラス名は下の行に出す)
@@ -131,7 +133,7 @@ h1{{margin:0 0 4mm 6mm;font-size:30pt;font-weight:900;letter-spacing:.01em;line-
 .dim .desc,.dim .radar,.dim .foot{{opacity:.62}}
 .head{{display:flex;justify-content:space-between;align-items:baseline;gap:2mm}}
 .name{{font-size:13.5pt;font-weight:900;line-height:1.1;white-space:nowrap}} .no{{font-weight:700;margin-right:.3mm}}
-.brew{{font-size:7.4pt;text-align:right}} .badge{{background:#8C2434;color:#fff;font-size:6.6pt;font-weight:700;padding:.5mm 2.2mm;border-radius:1mm}}
+.brew{{font-size:7.4pt;text-align:right}} .cell{{position:relative}} .brew.two{{position:absolute;right:2.6mm;top:1.9mm;line-height:1.05;font-size:7pt}} .badge{{background:#8C2434;color:#fff;font-size:6.6pt;font-weight:700;padding:.5mm 2.2mm;border-radius:1mm}}
 .sub{{display:flex;justify-content:space-between;align-items:baseline;gap:2mm;font-size:7.6pt;margin-top:.3mm;position:relative}}
 .ruby{{position:absolute;left:.3mm;top:-1.2mm;font-size:4.6pt;letter-spacing:.02em;color:#444}} .style{{margin-top:1.3mm;display:inline-block}}
 .price{{font-size:7.6pt}} .price b{{font-family:inherit;font-weight:800}}
