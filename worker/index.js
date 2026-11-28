@@ -227,6 +227,8 @@ export default {
       if (request.method !== 'POST') return reply(405);
       try { return await voice(request, env); } catch { return reply(500); }
     }
+    // Google Search Console の所有確認(HTMLファイル方式)。静的配信は .html を外した URL へ 307 で寄せてしまい、確認の URL がそのまま 200 で返らないため、ここで直接返す
+    if (url.pathname === '/google535ae66b6f03cbdc.html') return new Response('google-site-verification: google535ae66b6f03cbdc.html', { headers: { 'content-type': 'text/html; charset=utf-8', 'cache-control': 'public, max-age=300' } });
     if (url.pathname === '/api/gbp') return request.method === 'GET' ? gbp(request, env) : reply(405);
     if (url.pathname === '/api/stats') return request.method === 'GET' ? stats(request, env) : reply(405);
     return env.ASSETS.fetch(request);

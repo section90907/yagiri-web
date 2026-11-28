@@ -6,7 +6,7 @@
     "directory": "./dist",
     "not_found_handling": "404-page",
     "binding": "ASSETS",
-    "run_worker_first": ["/api/*"]
+    "run_worker_first": ["/api/*", "/google535ae66b6f03cbdc.html"]
   },
   // 計測用の D1(公開用)。初回のデプロイで自動作成されたものの ID を固定(IDは秘密ではない)
   "d1_databases": [{ "binding": "DB", "database_id": "177cb5f4-5c3f-4da3-8f91-af24bb1b79d8" }],
@@ -21,7 +21,7 @@
         "directory": "./dist",
         "not_found_handling": "404-page",
         "binding": "ASSETS",
-        "run_worker_first": ["/api/*"]
+        "run_worker_first": ["/api/*", "/google535ae66b6f03cbdc.html"]
       },
       "d1_databases": [{ "binding": "DB", "database_name": "yagiri-web-staging-db", "database_id": "5148df65-8173-416f-9648-a59976cb00e4" }],
       "triggers": { "crons": ["7 * * * *"] }
