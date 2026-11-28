@@ -52,3 +52,8 @@
 - /tap/ の先頭に、BrewLedger の黒板(タップルームのメニュー)へのリンクを置いた。**表記は「本日のおすすめ」**(黒板は、おすすめの一覧であって、全メニューではない。くわしくは、すぐ下の「タップリスト」「フードメニュー」へ。2026-11-06 オーナー指示): `https://brew.yagiribrewery.com/board?web`(同じタブで開く。`target="_blank"` は付けない。戻るボタンでLPに戻れるように)。
 - **URLは変えない・中身をコピーしない・`/board/data` を読んで自前で描かない・yagiri-web側でキャッシュ/中継しない**(売り切れ・入荷前の表示は、店での編集が約35秒で反映される。BrewLedger側で15秒キャッシュ済み)。
 - iframe での埋め込みはしていない(外部のページを増やさない方針)。入れる場合は、CSP の frame-src に https://brew.yagiribrewery.com が要り、高さを受け取るスクリプトは `e.origin` の確認を消さないこと。
+
+## Google Search Console の所有確認(HTMLファイル方式)
+- 確認ファイル `google535ae66b6f03cbdc.html`(中身は `google-site-verification: google535ae66b6f03cbdc.html` の1行)を、`public/` に置き、**Worker(`worker/index.js`)からも直接返す**(`wrangler.jsonc` の `run_worker_first` に、そのパスを入れてある)。理由: 静的配信は `.html` を外した URL へ 307 で寄せてしまい、確認の URL が、そのまま 200 で返らないため(ローカルで再現を確認)。
+- **このファイルは消さない**(消すと、所有確認が外れる)。別の Google アカウントで確認するときは、新しいファイル名で、同じ形で足す。
+- 確認は、プロパティの種類「URLプレフィックス」で `https://www.yagiribrewery.com/`(裸ドメインは www へ転送される)。
