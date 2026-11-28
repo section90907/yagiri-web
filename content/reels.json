@@ -1,5 +1,5 @@
 {
-  "_note": "Instagram リール(縦 1080×1920・24秒)の台本。scripts/reel/make.py が、ここから動画を作る。形は、2026-11 の「未来年表」のリールと同じ(黒地・上下の細い線・中央に言葉・最後にロゴ)。言葉は、記事の本文にあることだけを使う。lines の色: gray=補足(灰)/ white=本文(白)/ gold=強調(金)。size はピクセル。",
+  "_note": "Instagram リール(縦 1080×1920・24秒)の台本。scripts/reel/make.py が、ここから動画を作る。形は、2026-11 の「未来年表」のリールと同じ(黒地・上下の細い線・中央に言葉・最後にロゴ)。言葉は、記事の本文にあることだけを使う。lines の色: gray=補足(灰)/ white=本文(白)/ gold=強調(金)。size はピクセル。 最後の場面は、outro_clip(動画クリップ。矢が刺さる動きと音つき)を使える。clip_len はクリップから使う長さ(秒)で、矢が刺さる約0.57秒のあと3秒が残る長さに切る。",
   "dark-beer-colors": {
     "footer": [
       "色や味の感じ方には、個人差があります。",
@@ -102,30 +102,23 @@
             "gray",
             48
           ]
-        ],
-        "arrow": [
-          15.55,
-          15.9
-        ],
-        "arrow_gain": 0.5
+        ]
       },
       {
         "t": [
           19.75,
-          24.0
+          23.35
         ],
-        "endcard": true,
-        "arrow": [
-          20.5,
-          20.85
-        ],
-        "arrow_gain": 1.0
+        "outro_clip": "content/reel/outro-yagiri-brewery.mp4",
+        "clip_from": 0.0,
+        "clip_len": 3.6,
+        "clip_fade": 0.5
       }
     ],
     "audio_start": 0.9,
     "audio_fadeout": [
-      19.75,
-      24.0
+      19.0,
+      23.35
     ]
   }
 }
