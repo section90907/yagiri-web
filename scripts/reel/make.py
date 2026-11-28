@@ -71,7 +71,7 @@ def stack(lines, y_center, pitch_k=1.75):
     return [base + t for t in tops]
 
 
-def build_scene(sc, logo_img, notice_font):
+def build_scene(sc, logo_img, notice_font, logo_full=None):
     items = []; t0 = sc['t'][0]
     if sc.get('endcard'):
         sw = int(logo_img.width * 0.667); sh = int(logo_img.height * 0.667)
@@ -93,6 +93,7 @@ def build_scene(sc, logo_img, notice_font):
             items.append(Item(m, c, W / 2, top + shift, t0 + 0.1 + i * 0.5))
         return items
     if 'cta' in sc:
+        if 'arrow' not in sc and logo_full is not None: logo_img = logo_full   # 矢のアニメーションが無い場面は、矢つきのロゴをそのまま使う
         lg = logo_img.resize((int(logo_img.width * sc['logo']), int(logo_img.height * sc['logo'])), Image.LANCZOS)
         items.append(Item(Image.new('L', lg.size, 255), None, W / 2, 430, t0 + 0.1, lg))
         ms = [(fit(t, s), COL[c]) for t, c, s in sc['cta']]
@@ -232,11 +233,21 @@ def main():
     logo = logo_without_arrow(logo_full)
     foot_f1, foot_f2 = noto(32, 350), noto(29, 350)
     foot1 = mask_of(spec['footer'][0], foot_f1); foot2 = mask_of(spec['footer'][1], foot_f2)
-    scenes = [(sc, build_scene(sc, logo, None)) for sc in spec['scenes']]
+    scenes = [(sc, build_scene(sc, logo, None, logo_full)) for sc in spec['scenes'] if 'outro_clip' not in sc]
     os.makedirs(out, exist_ok=True)
     tmp = tempfile.mkdtemp()
-    n = int(TOTAL * FPS)
-    chrome_end = [sc['t'][0] for sc in spec['scenes'] if sc.get('endcard')][0]
+    global TOTAL
+    TOTAL = max(sc['t'][1] for sc in spec['scenes'])
+    n = int(round(TOTAL * FPS))
+    clip_sc = next((sc for sc in spec['scenes'] if 'outro_clip' in sc), None)
+    chrome_end = [sc['t'][0] for sc in spec['scenes'] if sc.get('endcard') or 'outro_clip' in sc][0]
+    clip_frames = None
+    if clip_sc:   # 動画クリップを、30fps の静止画に開いておく(最後の clip_fade 秒は、背景色へ沈める)
+        os.makedirs(f'{tmp}/clip', exist_ok=True)
+        cpath = os.path.join(ROOT, clip_sc['outro_clip'])
+        subprocess.run(['ffmpeg', '-hide_banner', '-v', 'error', '-y', '-ss', str(clip_sc.get('clip_from', 0)), '-t', str(clip_sc['clip_len']), '-i', cpath,
+                        '-vf', f'fps={FPS},scale={W}:{H}:flags=lanczos', f'{tmp}/clip/c%05d.png'], check=True)
+        clip_frames = sorted(os.listdir(f'{tmp}/clip'))
     arrows = []   # (場面, 倍率, 画像の左上x, 左上y, 飛ぶ区間, ゲイン)
     for sc in spec['scenes']:
         if 'arrow' not in sc: continue
@@ -254,6 +265,13 @@ def main():
             d.rectangle([90, 150, 989, 151], fill=c); d.rectangle([90, 1670, 989, 1671], fill=c)
             img.paste(Image.new('RGB', foot1.size, FOOT), (int(W / 2 - foot1.width / 2), 1703), foot1.point(lut(ca)))
             img.paste(Image.new('RGB', foot2.size, FOOT), (int(W / 2 - foot2.width / 2), 1753), foot2.point(lut(ca)))
+        if clip_sc and t >= clip_sc['t'][0]:
+            k = int((t - clip_sc['t'][0]) * FPS)
+            if k < len(clip_frames):
+                img = Image.open(f'{tmp}/clip/{clip_frames[k]}').convert('RGB')
+                left = (clip_sc['t'][0] + clip_sc['clip_len']) - t
+                if left < clip_sc.get('clip_fade', 0.5):
+                    img = Image.blend(Image.new('RGB', (W, H), BG), img, max(0.0, left / clip_sc.get('clip_fade', 0.5)))
         for sc, items in scenes:
             s0, s1 = sc['t']
             if not (s0 <= t < s1 + 0.01): continue
@@ -283,12 +301,18 @@ def main():
         events += [(fly[0] - 0.02, 'whoosh', g), (fly[1], 'thunk', g)]
     write_wav(f'{tmp}/sfx.wav', sfx_track(events))
     bgm = f'{tmp}/bgm.wav'
-    subprocess.run(['ffmpeg', '-hide_banner', '-v', 'error', '-y', '-i', bgm0, '-i', f'{tmp}/sfx.wav', '-filter_complex',
-                    '[0:a][1:a]amix=inputs=2:normalize=0:duration=first,alimiter=limit=0.84:level=disabled', '-ar', '48000', bgm], check=True)
+    inputs = ['-i', bgm0, '-i', f'{tmp}/sfx.wav']; chain = '[0:a][1:a]'; cnt = 2
+    if clip_sc:   # 動画クリップの音(風切りと、刺さる音)を、場面の開始時刻に重ねる
+        inputs += ['-ss', str(clip_sc.get('clip_from', 0)), '-t', str(clip_sc['clip_len']), '-i', os.path.join(ROOT, clip_sc['outro_clip'])]
+        d_ms = int(clip_sc['t'][0] * 1000)
+        chain = f"[2:a]aformat=sample_rates=48000:channel_layouts=stereo,afade=t=out:st={clip_sc['clip_len'] - 0.3}:d=0.3,adelay={d_ms}|{d_ms}[c];[0:a][1:a][c]"; cnt = 3
+    subprocess.run(['ffmpeg', '-hide_banner', '-v', 'error', '-y'] + inputs + ['-filter_complex',
+                    f'{chain}amix=inputs={cnt}:normalize=0:duration=first,alimiter=limit=0.8:level=disabled', '-ar', '48000', bgm], check=True)
     dest = os.path.join(out, f'{slug}_reel.mp4')
     subprocess.run(['ffmpeg', '-hide_banner', '-v', 'error', '-y', '-framerate', str(FPS), '-i', f'{tmp}/f%05d.png', '-i', bgm, '-c:v', 'libx264', '-pix_fmt', 'yuv420p', '-crf', '18', '-preset', 'medium', '-r', str(FPS),
                     '-c:a', 'aac', '-b:a', '192k', '-shortest', '-movflags', '+faststart', dest], check=True)
-    for t in (2.0, 5.5, 9.5, 13.0, 15.7, 17.0, 20.6, 22.0):
+    for t in (2.0, 5.5, 9.5, 13.0, 17.0, 20.5, 22.0):
+        if int(t * FPS) >= n: continue
         shutil.copy(f'{tmp}/f{int(t * FPS):05d}.png', os.path.join(out, f'{slug}_reel_{t}s.png'))
     shutil.rmtree(tmp)
     print('できました:', dest)
