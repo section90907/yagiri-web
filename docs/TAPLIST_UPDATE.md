@@ -51,3 +51,8 @@ Tropical Snow が切れたら、05 の枠にこれを入れる(入荷前なら `
 ```json
 {"no": 5, "name": "霞ヶ浦ヘイジーIPA", "style": "Hazy IPA", "brewery": "江口屋醸造所(茨城県)", "abv": 6.0, "regular": 900, "big": 1400, "tag": "にごり", "desc": "トロピカルでジューシー。後味に少し苦みがあり、口当たりはなめらか。Japan Great Beer Awards 2026 銀賞(IBU 18)。", "profile": {"bitter": 2, "sweet": 3, "fruity": 5, "body": 4, "special": 5}, "likes": ["fruity"]}
 ```
+
+## 差し替え待ちの下書き(08: Himmel。2026-11-29 に売り切れ。また入れるとき)
+```json
+{"no": 8, "name": "Himmel", "ruby": "ヒンメル", "style": "ピルスナー", "original": true, "abv": 5.5, "regular": 800, "big": 1300, "tag": "キレ", "desc": "液体酵母のラガー酵母で、じっくり仕込んだ自社のピルスナー。ほどよい苦味と、すっきりとしたキレ(IBU 22)。", "profile": {"bitter": 2, "sweet": 2, "fruity": 1, "body": 2, "special": 4}, "likes": ["classic"]}
+```
