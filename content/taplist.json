@@ -99,21 +99,28 @@
     },
     {
       "no": 5,
-      "name": "霞ヶ浦ヘイジーIPA",
-      "style": "Hazy IPA",
-      "brewery": "江口屋醸造所(茨城県)",
-      "abv": 6.0,
+      "name": "Nowhere",
+      "ruby": "ノーウェアー",
+      "style": "DDH IPA",
+      "brewery": "Teenage Brewing",
+      "abv": 7.0,
       "regular": 900,
       "big": 1400,
-      "tag": "にごり",
-      "desc": "トロピカルでジューシー。後味に少し苦みがあり、口当たりはなめらか。Japan Great Beer Awards 2026 銀賞(IBU 18)。",
+      "tag": "ホップ・果実感",
+      "desc": "Nelson Sauvin、Mosaic、Cashmere を使った DDH IPA。華やかな香りと濃い果実感で、口当たりはなめらか、後味はクリーン。",
       "profile": {
-        "bitter": 2,
-        "sweet": 3,
+        "bitter": 3,
+        "sweet": 2,
         "fruity": 5,
-        "body": 4,
+        "body": 3,
         "special": 5
       },
+      "likes": [
+        "hoppy",
+        "fruity"
+      ],
+      "comingSoon": true
+    },
       "likes": [
         "fruity"
       ],
