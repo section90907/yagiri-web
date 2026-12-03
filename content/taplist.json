@@ -1,5 +1,5 @@
 {
-  "updated": "2026-11-29",
+  "updated": "2026-12-03",
   "note": "毎週の入れ替えは、このファイルの items と updated を直すだけ。sets の order は items の no(おすすめの飲む順)。",
   "items": [
     {
@@ -265,7 +265,7 @@
     "items": [
       {
         "title": "IPAセット",
-        "desc": "ヘイジー、NZホップのIPA、ウエストコーストIPA",
+        "desc": "DDH IPA、NZホップのIPA、ウエストコーストIPA",
         "order": [
           5,
           7,
