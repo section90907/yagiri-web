@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-03",
+  "updated": "2026-12-08",
   "note": "毎週の入れ替えは、このファイルの items と updated を直すだけ。sets の order は items の no(おすすめの飲む順)。",
   "items": [
     {
@@ -260,6 +260,7 @@
     }
   ],
   "sets": {
+    "hidden": true,
     "title": "飲み比べセット",
     "price": 1000,
     "size": "3種 × 各100mL",
