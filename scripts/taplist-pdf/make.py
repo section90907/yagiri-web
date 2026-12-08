@@ -133,7 +133,7 @@ doc = f'''<!doctype html><html lang="ja"><head><meta charset="utf-8"><title>CRAF
 body{{width:210mm;height:297mm;background:#F6EEDC;font-family:'NotoJP',sans-serif;color:#2B2B2B;padding:11mm 12mm 8mm}}
 h1{{margin:0 0 4mm 6mm;font-size:30pt;font-weight:900;letter-spacing:.01em;line-height:1.1}}
 .grid{{display:grid;grid-template-columns:1fr 1fr;border-top:.25mm solid #CFC6B0;border-left:.25mm solid #CFC6B0}}
-.grid>*{{border-right:.25mm solid #CFC6B0;border-bottom:.25mm solid #CFC6B0;padding:2mm 2.6mm 1.4mm;height:37.4mm;overflow:hidden}}
+.grid>*{{border-right:.25mm solid #CFC6B0;border-bottom:.25mm solid #CFC6B0;padding:2.2mm 2.6mm 1.4mm;height:41.2mm;overflow:hidden}}
 .dim .desc,.dim .radar,.dim .foot{{opacity:.62}}
 .head{{display:flex;justify-content:space-between;align-items:baseline;gap:2mm}}
 .name{{font-size:13.5pt;font-weight:900;line-height:1.1;white-space:nowrap}} .no{{font-weight:700;margin-right:.3mm}}
@@ -141,8 +141,8 @@ h1{{margin:0 0 4mm 6mm;font-size:30pt;font-weight:900;letter-spacing:.01em;line-
 .sub{{display:flex;justify-content:space-between;align-items:baseline;gap:2mm;font-size:7.6pt;margin-top:.3mm;position:relative}}
 .ruby{{position:absolute;left:.3mm;top:-1.2mm;font-size:4.6pt;letter-spacing:.02em;color:#444}} .style{{margin-top:1.3mm;display:inline-block}}
 .price{{font-size:7.6pt}} .price b{{font-family:inherit;font-weight:800}}
-.body{{display:flex;gap:1mm;margin-top:.6mm;height:19.6mm}}
-.desc{{margin:0;flex:1 1 56%;font-size:8.1pt;line-height:1.5;overflow:hidden}} .radar{{flex:0 0 40%;height:25mm;margin-top:-2.4mm;margin-right:-1mm}}
+.body{{display:flex;gap:1mm;margin-top:1mm;height:22.6mm}}
+.desc{{margin:0;flex:1 1 56%;font-size:8.1pt;line-height:1.5;overflow:hidden}} .radar{{flex:0 0 40%;height:25mm;margin-top:-1.4mm;margin-right:1mm}}
 .foot{{font-size:7.6pt;margin-top:-.4mm;font-weight:500}}
 .qr{{display:flex;align-items:center;gap:3mm;padding-left:3mm}} .qr svg{{width:31mm;height:31mm;flex:0 0 auto}}
 .qr h2{{margin:0 0 1.2mm;font-size:11.2pt;font-weight:900}} .qr p{{margin:0;font-size:7.6pt;line-height:1.55}} .qr small{{display:block;margin-top:1.4mm;font-size:6.6pt;color:#555}}
@@ -152,16 +152,18 @@ h1{{margin:0 0 4mm 6mm;font-size:30pt;font-weight:900;letter-spacing:.01em;line-
 .tag{{display:inline-block;border:.25mm solid #2B2B2B;font-size:5.4pt;padding:0 1.2mm;font-weight:700;vertical-align:1px}}
 .note{{font-size:5.6pt;text-align:right;margin-top:.5mm}}
 .notice{{margin-top:2.6mm;border:.5mm solid #8C2434;background:#FBF3E2;padding:1.8mm 3mm;font-size:9pt;font-weight:900;line-height:1.5;color:#8C2434}}
+.tvnote{{margin-top:2.6mm;border:.4mm solid #2B2B2B;padding:1.8mm 3mm;font-size:8.6pt;font-weight:700;line-height:1.5;text-align:center}}
 .legal{{margin-top:2.4mm;text-align:right;font-size:6.6pt;color:#555}}
 </style></head><body>
 <h1>CRAFT BEER</h1>
 <div class="grid">
 {''.join(cell(t) for t in items)}
-<div class="qr">{qr}<div><h2>どれにするか決まらない人へ</h2><p>5つの質問でおすすめを選びます<br>用語集・読みもの・AGUの考え方も</p><small>yagiribrewery.com/tap</small></div></div>
+<div class="qr">{qr}<div><h2>ビール選びも、食べ物も</h2><p>QRから、5つの質問でおすすめを選べます<br>フードメニュー・用語集・読みものも</p><small>yagiribrewery.com/tap</small></div></div>
 {''.join(cell(t) for t in standards)}
 {sets_html}
 </div>
 {notice_html}
+<div class="tvnote">店内奥のテレビ画面では、このメニューにない期間限定メニューもご案内しています。気になる方はスタッフまで。</div>
 <div class="legal">{('※「→」はおすすめの飲む順番(飲み比べセット)。　' if SETS_ON else '')}AGU … 一杯の純アルコール量を示す矢切ブルワリー独自の単位。安全な量の目安ではありません。お酒は20歳になってから。　{esc(updated)} 現在</div>
 </body></html>'''
 out = os.path.abspath(sys.argv[1] if len(sys.argv) > 1 else os.path.join(ROOT, 'out')); os.makedirs(out, exist_ok=True)
