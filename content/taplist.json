@@ -123,17 +123,17 @@
     },
     {
       "no": 6,
-      "name": "SHŌJŌ",
-      "ruby": "猩々",
-      "style": "ウエストコースト IPA",
-      "brewery": "Kaigan Brewery(千葉県)",
+      "name": "往年のホップスターIPA☆",
+      "ruby": "おうねんのホップスターIPA",
+      "style": "アメリカン IPA",
+      "brewery": "うしとらブルワリー(栃木県)",
       "abv": 6.5,
       "regular": 900,
       "big": 1400,
-      "tag": "ウエストコースト",
-      "desc": "松や柑橘の香りが舞うクラシックなウエストコーストIPA。麦芽の支えに、心地よい苦味とクリスプなキレ(シトラ、シムコクライオほか)。",
+      "tag": "柑橘・樹脂",
+      "desc": "Cascade と Simcoe の、柑橘感と樹脂感。ピルスナーモルトにカラメルを少し効かせた、バランスのよい往年の IPA(IBU 18)。",
       "profile": {
-        "bitter": 4,
+        "bitter": 3,
         "sweet": 2,
         "fruity": 4,
         "body": 3,
@@ -143,7 +143,7 @@
         "hoppy",
         "fruity"
       ],
-      "soldOut": true
+      "comingSoon": true
     },
     {
       "no": 7,
