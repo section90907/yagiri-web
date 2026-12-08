@@ -191,7 +191,8 @@ ${t.soldOut ? `<div style="font-family: 'Alfa Slab One', serif; font-size: 16px;
 </div>`).join('\n');
 const comingNos = new Set(tap.items.filter((t) => t.comingSoon).map((t) => t.no)); // 届いていないタップを含むセットは COMING SOON
 const soldNos = new Set(tap.items.filter((t) => t.soldOut).map((t) => t.no)); // 売り切れのタップを含むセットは SOLD OUT
-const tapSets = `<div style="margin-top: 40px; padding: 28px 32px; border: 2px solid #E3D3A8; display: flex; flex-direction: column; gap: 14px">
+const setsOn = !tap.sets.hidden; // 飲み比べセットは sets.hidden:true のあいだ、サイト・診断・PDF のどこにも出さない(データは残す。再開は hidden を外すだけ)
+const tapSets = !setsOn ? '' : `<div style="margin-top: 40px; padding: 28px 32px; border: 2px solid #E3D3A8; display: flex; flex-direction: column; gap: 14px">
 <div style="display: flex; flex-wrap: wrap; align-items: baseline; gap: 8px 16px"><span style="font-family: 'Alfa Slab One', serif; font-size: 24px; color: #E3D3A8">${esc(tap.sets.title)}</span><span style="font-family: 'Alfa Slab One', serif; font-size: 22px">${yen(tap.sets.price)}</span><span style="font-size: 14px">${esc(tap.sets.size)}</span></div>
 ${tap.sets.items.map((x) => { const soon = !x.free && x.order.some((n) => comingNos.has(n)); const out = !x.free && x.order.some((n) => soldNos.has(n)); return `<div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 4px 20px; padding-top: 12px; border-top: 1px dashed #7FA89C${out ? '; opacity: 0.6' : soon ? '; opacity: 0.78' : ''}"><span><b style="font-size: 17px">${esc(x.title)}</b> <span style="font-size: 15px">${esc(x.desc)}</span>${out ? ' <span style="display: inline-block; border: 1px solid #E3D3A8; padding: 0 10px; font-size: 13px; font-family: \'Alfa Slab One\', serif; letter-spacing: 0.08em">SOLD OUT</span>' : soon ? ' <span style="display: inline-block; border: 1px solid #E3D3A8; padding: 0 10px; font-size: 13px; font-family: \'Alfa Slab One\', serif; letter-spacing: 0.08em">COMING SOON</span>' : ''}</span><span style="${x.free ? 'font-size: 17px; font-weight: 700' : 'font-size: 20px; letter-spacing: 0.1em'}">${x.free ? 'お好み3種' : x.order.map(circled).join(' → ')}</span></div>`; }).join('\n')}
 <span style="font-size: 14px">※ ${esc(tap.sets.note)}</span>
@@ -201,7 +202,7 @@ ${tap.sets.orderNotice ? `<p style="margin: 6px 0 0; padding: 12px 16px; border:
 const finderMissing = tap.items.filter((t) => !t.profile || !t.likes).map((t) => t.name);
 if (finderMissing.length) console.warn(`診断の対象外(profile か likes がない): ${finderMissing.join(', ')}`);
 const FINDER_DATA = JSON.stringify({
-  updated: tapDate, setPrice: tap.sets.price,
+  updated: tapDate, setPrice: setsOn ? tap.sets.price : null,
   items: tap.items.filter((t) => t.profile && t.likes && !t.comingSoon && !t.soldOut).map((t) => ({ no: t.no, name: t.name, ruby: t.ruby ?? '', style: t.style, brewery: t.brewery ?? '', original: !!t.original, abv: t.abv, regular: t.regular, big: t.big, tag: t.tag, desc: t.desc, profile: t.profile, likes: t.likes, aguR: aguOf(t.abv, mlOf(t).regular), aguB: aguOf(t.abv, mlOf(t).big), labR: sizeLab(t).r, labB: sizeLab(t).b, glass: t.glass ?? '' })),
 }).replace(/</g, '\\u003c');
 const glassNote = (() => { const g = new Map(); for (const t of tap.items.filter((x) => x.glass && !x.soldOut && !x.comingSoon)) { const k = `${t.glass} ${mlOf(t).regular}ml ／ ${mlOf(t).big}ml`; g.set(k, [...(g.get(k) ?? []), t.name]); } return [...g].map(([k, names]) => `／${names.join('・')}のみ ${k}`).join(''); })(); // グラス指定のタップは、同じグラス・容量ならまとめて1つの注記にする
@@ -319,9 +320,9 @@ const YFAQ = [
   ['「矢切屋」とYAGIRIYAは、同じお店ですか?', '同じお店です。「矢切屋(やぎりや)」と書いても、矢切ブルワリーの直営タップルーム「PUBLIC HOUSE YAGIRIYA」のことです。'],
   ['営業時間を教えてください。', '平日は11:30〜14:00(ランチ、ラストオーダー13:30)と17:00〜24:00、土日祝は11:30〜24:00の通し営業です。定休日はありません。'],
   ['どんなクラフトビールがありますか?', '国内外から選んだクラフトビールを、タップ(生ビール)でご用意しています。タップの大半はゲストビールで、毎週入れ替わります。いまのラインナップはON TAPの欄と、Instagram @yagiribrewery でご覧いただけます。'],
-  ['クラフトビールがはじめてでも大丈夫ですか?', '大丈夫です。3種類を100mLずつ飲み比べできる「飲み比べセット」(1,000円・税込)があります。サイトには、5つの質問に答えるだけで、いまのタップからおすすめを選ぶ「ビール診断」もあります。'],
+  ['クラフトビールがはじめてでも大丈夫ですか?', '大丈夫です。苦味や香りの好みをスタッフにお伝えいただければ、いまのタップから選びます。サイトには、5つの質問に答えるだけで、いまのタップからおすすめを選ぶ「ビール診断」もあります。'],
   ['ビールの量と、アルコールの量の目安を知りたいです。', 'クラフトビールのレギュラーは240ml、ビッグは470mlです(バドワイザーのみ300ml / 500ml)。一杯の純アルコール量は、厚生労働省の目安(約20g)を1とする「AGU」で、ON TAPに表示しています。AGUは安全な量を示すものではありません。'],
-  ['飲み比べセットの頼み方を教えてください。', '3種類を100mLずつ飲み比べられる「飲み比べセット」(1,000円・税込)があります。ご注文のときは、セット名ではなく、メニューのビールの番号をスタッフにお伝えください(例:⑤・⑦・⑥)。お好みで3つ選ぶこともできます。'],
+  ['ビールの注文は、どうすればいいですか?', 'メニューのビールの番号を、スタッフにお伝えください(例:⑤)。レギュラーとビッグの2サイズがあります。迷ったら、好みをお伝えいただければ選びます。'],
   ['ランチはありますか?', '平日・土日祝とも11:30〜14:00(ラストオーダー13:30)にランチをご用意しています。プルドポークサンド、オーバーライス、ハンバーグ、パスタなどがあり、ドリンク付きのセットもあります。'],
   ['ハッピーアワーはありますか?', '平日の16:00〜19:00は、全品200円引きです(バドワイザーは100円引き)。価格はすべて税込です。'],
   ['宴会や団体の予約はできますか?', '11月・12月限定で、飲み放題つきの「年末宴会コース」(1名様 4,000円・5,000円・6,000円、税込)があります。2名様から、前日までのご予約制です(肉盛りコースは4日前まで)。お電話(047-706-5387)またはInstagramのDM(@yagiribrewery)でご予約ください。くわしくは「矢切・松戸の忘年会」のページ(/yagiriya/party/)をご覧ください。'],

@@ -97,7 +97,7 @@
     var two = el('div', 'display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 260px), 1fr)); gap: 12px');
     two.appendChild(card(list[1], false)); two.appendChild(card(list[2], false));
     body.appendChild(two);
-    body.appendChild(el('p', 'margin: 22px 0 0; font-size: 16px; line-height: 1.9', '決めきれないときは「飲み比べセット」(3種 × 各100mL ' + yen(data.setPrice) + ')もどうぞ。'));
+    if (data.setPrice) body.appendChild(el('p', 'margin: 22px 0 0; font-size: 16px; line-height: 1.9', '決めきれないときは「飲み比べセット」(3種 × 各100mL ' + yen(data.setPrice) + ')もどうぞ。'));
     var again = el('button', 'margin-top: 16px; ' + BTN, 'もう一度やる'); again.type = 'button';
     again.addEventListener('click', function () { answers = {}; step = 0; title.textContent = 'はじめてさんの ビール選び'; ask(); focusTitle(); });
     body.appendChild(again);

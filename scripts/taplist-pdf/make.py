@@ -94,6 +94,7 @@ def set_agu(order): return sum(by_no[n]['abv'] for n in order) * 100 * 0.8 / 100
 
 
 sets = tap['sets']
+SETS_ON = not sets.get('hidden')   # 飲み比べセットを休止中(hidden:true)のあいだは、紙にも出さない
 agus = [set_agu(x['order']) for x in sets['items'] if not x.get('free')]   # お好みセット(free)は、中身が決まっていないので、AGUの範囲には入れない
 icons = ['<svg viewBox="0 0 24 24" class="ic"><g fill="#4F7A4E"><circle cx="12" cy="6" r="3"/><circle cx="8" cy="11" r="3"/><circle cx="16" cy="11" r="3"/><circle cx="12" cy="16" r="3"/><circle cx="12" cy="21" r="2"/></g></svg>',
          '<svg viewBox="0 0 24 24" class="ic"><g fill="#B98B3E"><ellipse cx="7" cy="9" rx="2" ry="4"/><ellipse cx="12" cy="7" rx="2" ry="4"/><ellipse cx="17" cy="9" rx="2" ry="4"/><rect x="11.4" y="11" width="1.2" height="11"/></g></svg>',
@@ -121,6 +122,8 @@ for _y, _row in enumerate(_m):
         else: _x += 1
 qr = f'<svg viewBox="-4 -4 {_n + 8} {_n + 8}" shape-rendering="crispEdges" xmlns="http://www.w3.org/2000/svg"><rect x="-4" y="-4" width="{_n + 8}" height="{_n + 8}" fill="#fff"/><path d="{"".join(_d)}" fill="#000"/></svg>'
 updated = tap['updated']
+sets_html = (f'<div class="sets"><div class="sh"><h2>飲み比べセット</h2><span class="sp">{yen(sets["price"])}</span><span class="sz">{esc(sets["size"].replace(" ", ""))} / 約{min(agus):.1f}〜{max(agus):.1f} AGU</span></div>{set_rows}</div>') if SETS_ON else ''
+notice_html = ('<div class="notice">⚠ ' + esc(sets['orderNotice']) + '</div>') if (SETS_ON and sets.get('orderNotice')) else ''
 doc = f'''<!doctype html><html lang="ja"><head><meta charset="utf-8"><title>CRAFT BEER {esc(updated)}</title>
 <style>
 @font-face{{font-family:'NotoJP';src:url('file://{CACHE}NotoSansJP.ttf');font-weight:100 900}}
@@ -154,10 +157,10 @@ h1{{margin:0 0 4mm 6mm;font-size:30pt;font-weight:900;letter-spacing:.01em;line-
 <div class="grid">
 {''.join(cell(t) for t in items)}
 <div class="qr">{qr}<div><h2>どれにするか決まらない人へ</h2><p>5つの質問でおすすめを選びます<br>用語集・読みもの・AGUの考え方も</p><small>yagiribrewery.com/tap</small></div></div>
-<div class="sets"><div class="sh"><h2>飲み比べセット</h2><span class="sp">{yen(sets["price"])}</span><span class="sz">{esc(sets["size"].replace(" ", ""))} / 約{min(agus):.1f}〜{max(agus):.1f} AGU</span></div>{set_rows}</div>
+{sets_html}
 </div>
-{('<div class="notice">⚠ ' + esc(sets['orderNotice']) + '</div>') if sets.get('orderNotice') else ''}
-<div class="legal">※「→」はおすすめの飲む順番(飲み比べセット)。　AGU … 一杯の純アルコール量を示す矢切ブルワリー独自の単位。安全な量の目安ではありません。お酒は20歳になってから。　{esc(updated)} 現在</div>
+{notice_html}
+<div class="legal">{('※「→」はおすすめの飲む順番(飲み比べセット)。　' if SETS_ON else '')}AGU … 一杯の純アルコール量を示す矢切ブルワリー独自の単位。安全な量の目安ではありません。お酒は20歳になってから。　{esc(updated)} 現在</div>
 </body></html>'''
 out = os.path.abspath(sys.argv[1] if len(sys.argv) > 1 else os.path.join(ROOT, 'out')); os.makedirs(out, exist_ok=True)
 stem = f'taplist_{updated.replace("-", "")}_A4'
