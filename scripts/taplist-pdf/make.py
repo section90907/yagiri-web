@@ -5,7 +5,7 @@
          → <出力フォルダ>/taplist_YYYYMMDD_A4.pdf(と、確認用の .html)
 必要なもの: Python3 + segno(QRコード。pip install segno)、Node + Playwright(Chromium)、書体(下の FONTS を、初回に Google Fonts から ~/.cache/yagiri-taplist/ へ取る)
 決まり:  レーダーチャートは、JSON の profile の数値から描く(サイトの ON TAP・ビール診断と同じ元データ。ずれない)
-         入荷前(comingSoon)でも、印刷用は「COMING SOON」を出さず通常表示(価格つき)にする。売り切れ(soldOut)は「SOLD OUT」。番号の無い定番(バドワイザー)は載せない(従来のPDFと同じ)
+         入荷前(comingSoon)でも、印刷用は「COMING SOON」を出さず通常表示(価格つき)にする。売り切れ(soldOut)は「SOLD OUT」。番号の無い定番(バドワイザー)は、QR の隣の空き枠に番号なしで載せる(2026-12-08 から)
 詳しくは docs/TAPLIST_UPDATE.md
 """
 import sys, os, json, math, html, subprocess, urllib.request
@@ -30,6 +30,7 @@ tap = json.load(open(os.path.join(ROOT, 'content', 'taplist.json'), encoding='ut
 # 印刷用は「COMING SOON」を出さない(店に置く紙に、まだ無いビールの表示は要らない。価格つきの通常表示にする。サイトは comingSoon のまま)
 for _t in tap['items']: _t.pop('comingSoon', None)
 items = [t for t in tap['items'] if t.get('no')]
+standards = [t for t in tap['items'] if not t.get('no')]   # 番号の無い定番(バドワイザー)。QR の隣の空き枠に、番号なしで載せる
 by_no = {t['no']: t for t in items}
 
 
@@ -83,7 +84,7 @@ def cell(t):
     else: price = f'<div class="price">レギュラー{yen(t["regular"])} / ビッグ{yen(t["big"])}</div>'
     ruby = f'<div class="ruby">{esc(t.get("ruby", ""))}</div>' if t.get('ruby') else ''
     return f'''<div class="cell{' dim' if (soon or sold) else ''}">
-<div class="head"><div class="name"><span class="no">{circled(t["no"])}</span>{esc(t["name"])}</div>{top}</div>
+<div class="head"><div class="name"><span class="no">{circled(t["no"]) if t.get("no") else ""}</span>{esc(t["name"])}</div>{top}</div>
 <div class="sub">{ruby}<span class="style">({esc(t["style"])})</span>{price}</div>
 <div class="body"><p class="desc">{esc(t["desc"])}</p>{radar(t)}</div>
 <div class="foot">ALC.{t["abv"]:.1f}%&nbsp;&nbsp;{agu(t["abv"], ru)} / {agu(t["abv"], bi)} AGU{('&nbsp;&nbsp;<b>' + esc(t['glass']) + 'で提供</b>') if t.get('glass') else ''}</div>
@@ -157,6 +158,7 @@ h1{{margin:0 0 4mm 6mm;font-size:30pt;font-weight:900;letter-spacing:.01em;line-
 <div class="grid">
 {''.join(cell(t) for t in items)}
 <div class="qr">{qr}<div><h2>どれにするか決まらない人へ</h2><p>5つの質問でおすすめを選びます<br>用語集・読みもの・AGUの考え方も</p><small>yagiribrewery.com/tap</small></div></div>
+{''.join(cell(t) for t in standards)}
 {sets_html}
 </div>
 {notice_html}
