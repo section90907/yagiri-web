@@ -142,7 +142,8 @@
       "likes": [
         "hoppy",
         "fruity"
-      ]
+      ],
+      "soldOut": true
     },
     {
       "no": 7,
@@ -212,26 +213,26 @@
     },
     {
       "no": 10,
-      "name": "Merseyside ESB",
-      "ruby": "マージーサイドESB",
-      "style": "ESB(イングリッシュビター)",
-      "brewery": "沼津クラフト(静岡県)",
+      "name": "三島甘藷ESB",
+      "ruby": "みしまかんしょ ESB",
+      "style": "ESB(焼き芋・シナモン)",
+      "brewery": "fete 三島醸造所(静岡県)",
       "abv": 6.0,
-      "regular": 800,
-      "big": 1300,
-      "tag": "香ばしさ",
-      "desc": "イギリス伝統のイングリッシュビターの力強いスタイル。香ばしいモルトと、ほどよい苦味とコク。飲み飽きないバランスです(IBU 32)。",
+      "regular": 900,
+      "big": 1400,
+      "tag": "焼き芋・シナモン",
+      "desc": "焼き芋とシナモンの甘い香りに、酵母のりんごのような香り。アップルパイを思わせ、後味はドライ(IBU 31)。",
       "profile": {
-        "bitter": 3,
-        "sweet": 2,
-        "fruity": 2,
+        "bitter": 2,
+        "sweet": 4,
+        "fruity": 3,
         "body": 3,
-        "special": 4
+        "special": 5
       },
       "likes": [
-        "roasty"
+        "fruity"
       ],
-      "soldOut": true
+      "comingSoon": true
     },
     {
       "no": null,
