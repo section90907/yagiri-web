@@ -56,3 +56,8 @@ Tropical Snow が切れたら、05 の枠にこれを入れる(入荷前なら `
 ```json
 {"no": 8, "name": "Himmel", "ruby": "ヒンメル", "style": "ピルスナー", "original": true, "abv": 5.5, "regular": 800, "big": 1300, "tag": "キレ", "desc": "液体酵母のラガー酵母で、じっくり仕込んだ自社のピルスナー。ほどよい苦味と、すっきりとしたキレ(IBU 22)。", "profile": {"bitter": 2, "sweet": 2, "fruity": 1, "body": 2, "special": 4}, "likes": ["classic"]}
 ```
+
+## 飲み比べセットの休止(2026-12-08)
+- `content/taplist.json` の `sets.hidden: true` で、サイト(ON TAP のセット欄)・ビール診断の案内・紙のPDF から、飲み比べセットが消える。データ(`sets`)は残してあるので、再開するときは `hidden` を外すだけ。
+- メニューの CRAFT BEER の「飲み比べセット ¥1,000」の行、FAQ、記事(黒ビール・苦いのが苦手)の言及は、文章ごと外してある。再開するときは、そこも戻す。
+- 動画 `content/title-videos.json` の「苦いのが苦手」の小見出し「飲み比べセット」は、作り直すまで残っている。
