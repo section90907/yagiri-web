@@ -130,7 +130,7 @@ doc = f'''<!doctype html><html lang="ja"><head><meta charset="utf-8"><title>CRAF
 @font-face{{font-family:'NotoJP';src:url('file://{CACHE}NotoSansJP.ttf');font-weight:100 900}}
 @page{{size:A4;margin:0}}
 *{{box-sizing:border-box}} html,body{{margin:0}}
-body{{width:210mm;height:297mm;background:#F6EEDC;font-family:'NotoJP',sans-serif;color:#2B2B2B;padding:11mm 12mm 8mm}}
+body{{width:210mm;height:297mm;background:#F6EEDC;font-family:'NotoJP',sans-serif;color:#2B2B2B;padding:7mm 12mm 8mm}}
 h1{{margin:0 0 4mm 6mm;font-size:30pt;font-weight:900;letter-spacing:.01em;line-height:1.1}}
 .grid{{display:grid;grid-template-columns:1fr 1fr;border-top:.25mm solid #CFC6B0;border-left:.25mm solid #CFC6B0}}
 .grid>*{{border-right:.25mm solid #CFC6B0;border-bottom:.25mm solid #CFC6B0;padding:2.2mm 2.6mm 1.4mm;height:41.2mm;overflow:hidden}}
