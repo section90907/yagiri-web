@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-08",
+  "updated": "2026-12-09",
   "note": "毎週の入れ替えは、このファイルの items と updated を直すだけ。sets の order は items の no(おすすめの飲む順)。",
   "items": [
     {
@@ -99,21 +99,21 @@
     },
     {
       "no": 5,
-      "name": "Nowhere",
-      "ruby": "ノーウェアー",
-      "style": "DDH IPA",
-      "brewery": "Teenage Brewing",
-      "abv": 7.0,
+      "name": "無我霧中",
+      "ruby": "むがむちゅう",
+      "style": "Hazy IPA",
+      "brewery": "志賀高原ビール(長野県)",
+      "abv": 7.5,
       "regular": 900,
       "big": 1400,
-      "tag": "ホップ・果実感",
-      "desc": "Nelson Sauvin、Mosaic、Cashmere を使った DDH IPA。華やかな香りと濃い果実感で、口当たりはなめらか、後味はクリーン。",
+      "tag": "ジューシー",
+      "desc": "グレープフルーツやはっさくの柑橘に、桃やパイナップルのトロピカル感。度数のわりに軽やかで、ジューシーなのにドライ。",
       "profile": {
-        "bitter": 3,
-        "sweet": 2,
+        "bitter": 2,
+        "sweet": 3,
         "fruity": 5,
         "body": 3,
-        "special": 5
+        "special": 4
       },
       "likes": [
         "hoppy",
