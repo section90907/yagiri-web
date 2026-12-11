@@ -147,16 +147,17 @@
     },
     {
       "no": 7,
-      "name": "ペダリングフォーIPA",
-      "style": "IPA(ニュージーランドホップ)",
-      "brewery": "横浜ベイブルーイング(神奈川県)",
-      "abv": 7.0,
+      "name": "Neon Runner IPA",
+      "ruby": "ネオンランナー IPA",
+      "style": "ウエストコースト IPA",
+      "brewery": "KANEKU BREWERY",
+      "abv": 6.0,
       "regular": 900,
       "big": 1400,
-      "tag": "ストーンフルーツ",
-      "desc": "ニュージーランド産ホップ Superdelic の、ストーンフルーツのようなジューシーさと柑橘の香り。軽快なIPA(IBU 32)。",
+      "tag": "ウエストコースト",
+      "desc": "鮮烈な柑橘とトロピカルなアロマ。キレッキレでドライな飲み口の、ウエストコースト IPA。6%でも、驚くほど軽快。",
       "profile": {
-        "bitter": 3,
+        "bitter": 4,
         "sweet": 1,
         "fruity": 4,
         "body": 2,
@@ -166,7 +167,7 @@
         "hoppy",
         "fruity"
       ],
-      "soldOut": true
+      "comingSoon": true
     },
     {
       "no": 8,
