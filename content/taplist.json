@@ -193,26 +193,31 @@
     },
     {
       "no": 9,
-      "name": "のろしWiess",
-      "ruby": "のろしヴィース",
-      "style": "Wiess(ヴィース)",
-      "brewery": "のろし醸造",
-      "abv": 5.0,
+      "name": "今夜を楽しもう",
+      "ruby": "こんやをたのしもう",
+      "style": "クリスマスエール(ベルジャン風)",
+      "brewery": "京都醸造(京都府)",
+      "abv": 8.0,
       "regular": 900,
       "big": 1400,
-      "tag": "やわらか",
-      "desc": "ケルンの無濾過・上面発酵ビール。穏やかな香りと軽快な飲み口に、無濾過ならではの柔らかな口当たり。ほのかな濁りあり(IBU 15.8)。",
+      "tag": "スパイス",
+      "desc": "キャラメルやレーズン、トフィーのコク深いモルトに、シナモンやクローブ、清見の柑橘。年末にぴったりのクリスマスエール(IBU 32)。",
       "profile": {
-        "bitter": 1,
-        "sweet": 2,
-        "fruity": 2,
-        "body": 2,
-        "special": 4
+        "bitter": 2,
+        "sweet": 4,
+        "fruity": 3,
+        "body": 5,
+        "special": 5
       },
       "likes": [
-        "classic"
+        "spicy"
       ],
-      "soldOut": true
+      "glass": "チューリップグラス",
+      "ml": {
+        "regular": 150,
+        "big": 300
+      },
+      "comingSoon": true
     },
     {
       "no": 10,
