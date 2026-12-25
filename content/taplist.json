@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-12",
+  "updated": "2026-12-26",
   "note": "毎週の入れ替えは、このファイルの items と updated を直すだけ。sets の order は items の no(おすすめの飲む順)。",
   "items": [
     {
@@ -78,23 +78,24 @@
     },
     {
       "no": 4,
-      "name": "ととのいました!ゆずっち",
-      "style": "フルーツエール(ゆず)",
-      "brewery": "うしとらブルワリー(栃木県)",
-      "abv": 5.0,
+      "name": "日常 Daily IPA",
+      "ruby": "にちじょう デイリーIPA",
+      "style": "アメリカン IPA",
+      "original": true,
+      "abv": 6.4,
       "regular": 900,
       "big": 1400,
-      "tag": "ゆず",
-      "desc": "栃木県足利産のゆずを手作業で搾った、穏やかな味わいのフルーツエール。ゆずの酸味と麦汁の甘味が釣り合います(IBU 9)。",
+      "tag": "ドライ・苦味",
+      "desc": "6種のホップの、柑橘と松のような香り。しっかりした苦味(IBU 55)を、ドライで切れのよい後味が引き締める、自社の IPA。",
       "profile": {
-        "bitter": 1,
-        "sweet": 3,
-        "fruity": 5,
+        "bitter": 4,
+        "sweet": 1,
+        "fruity": 4,
         "body": 2,
-        "special": 5
+        "special": 3
       },
       "likes": [
-        "fruity"
+        "hoppy"
       ]
     },
     {
@@ -169,18 +170,18 @@
     },
     {
       "no": 8,
-      "name": "ピルスナー",
-      "ruby": "PILSNER",
+      "name": "Himmel",
+      "ruby": "ヒンメル",
       "style": "ピルスナー",
-      "brewery": "ハーヴェスト・ムーン(千葉県浦安市)",
+      "original": true,
       "abv": 5.5,
       "regular": 800,
       "big": 1300,
       "tag": "キレ",
-      "desc": "チェコとドイツのアロマホップの苦味がきいた、すっきりキレのある一杯。2000年の開業以来の定番(IBU 28)。",
+      "desc": "液体酵母のラガー酵母で、じっくり仕込んだ自社のピルスナー。ほどよい苦味と、すっきりとしたキレ(IBU 22)。",
       "profile": {
-        "bitter": 3,
-        "sweet": 1,
+        "bitter": 2,
+        "sweet": 2,
         "fruity": 1,
         "body": 2,
         "special": 4
